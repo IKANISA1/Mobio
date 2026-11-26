@@ -38,3 +38,8 @@ flutter:
           weight: 600
         - asset: assets/google_fonts/Inter-700.ttf
           weight: 700
+    # Flutter Web uses a registered Roboto as its base fallback instead of
+    # downloading this font on startup. Inter remains the product family.
+    - family: Roboto
+      fonts:
+        - asset: assets/roboto/Roboto-Regular.ttf
