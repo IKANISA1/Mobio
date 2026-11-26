@@ -1,0 +1,54 @@
+# Mobio Utility
+
+A no-login mobility utility for Africa. Choose a country, use WhatsApp and
+mobile money shortcuts, and optionally find or offer rides. Roles are independent;
+driver mode can be regular or one-off. No transactions, account verification,
+camera, face enrollment, biometric payment, NFC payments or Rwanda default.
+
+## Country setup and mobile money
+
+The chooser covers the 54 African UN member countries. The owner worksheet
+contains 48 country rows; it is not part of the app. The separate carrier-sourced
+catalog provides 33 documented wallet or guided operation menu entries across
+32 countries. No worksheet recipient or merchant shortcut is shipped. Manual
+code entry works for every supported country. A carrier menu is not a handset
+or transaction test. WhatsApp uses an international phone number. No number
+verification or payment PIN is requested. Android opens the user’s dialer only;
+on iOS/web the user can copy the code.
+
+## Run locally
+
+Use the compatible Flutter SDK and the updated lockfile:
+
+    flutter pub get --enforce-lockfile
+    dart analyze lib
+    dart analyze test
+    flutter test --no-pub
+    flutter build web --no-pub
+
+Local tools do not require server configuration. For the online ride board,
+apply `supabase/utility/schema.sql` to a dedicated approved Mobio Utility staging
+project and enable anonymous sign-ins there. Build with both
+`MOBIO_UTILITY_SUPABASE_URL` and `MOBIO_UTILITY_SUPABASE_PUBLISHABLE_KEY` public
+Dart defines; never reuse legacy consumer project configuration or service keys.
+A separate storage key prevents reuse of the earlier consumer session. The
+board publishes only the WhatsApp number the user elects to share, with country
+and route, until departure or withdrawal. A browser profile/app uninstall can
+lose the anonymous session; it does not recreate authorship of old posts.
+
+For utility builds use `scripts/utility/build_candidate.py` with an exact approved
+project reference and JSON containing only the two public Dart defines. This
+command builds a candidate and does not deploy; use a fresh checkout for web.
+Verify public configuration, signing, store privacy and test evidence before
+publishing.
+
+## One source of truth
+
+This repository contains the Mobio Utility mobile app, web app and optional ride
+board. The deployment boundary is described in the [cutover notes](docs/retirement.md).
+
+The Utility pull-request workflow runs checks only; it does not deploy,
+publish or use production credentials. To rerun the source and packaging
+boundary tests locally:
+
+    python3 -m unittest discover -s scripts/utility

@@ -1,0 +1,270 @@
+{
+  "basis": "operator_documented_not_tested_on_device",
+  "checked": "2026-11-25",
+  "operators": [
+    {
+      "iso": "AO",
+      "operator": "Unitel",
+      "brand": "Unitel Money",
+      "menu": "*449#",
+      "source": "https://unitelmoney.ao/ajuda/como-transferir-dinheiro-no-unitel-money/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "BF",
+      "operator": "Orange Burkina",
+      "brand": "Orange Money",
+      "menu": "*144#",
+      "source": "https://www.orange.bf/fr/codes-utiles-new.html",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "BJ",
+      "operator": "MTN Benin",
+      "brand": "MTN MoMo",
+      "menu": "*880#",
+      "source": "https://www.mtn.bj/momo/particuliers/momopay/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "BW",
+      "operator": "Mascom",
+      "brand": "MyZaka",
+      "menu": "*167#",
+      "source": "https://mascom.bw/myzaka-send-and-receive-money/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "CD",
+      "operator": "Vodacom DRC",
+      "brand": "M-Pesa",
+      "menu": "*1122#",
+      "source": "https://www.vodacom.cd/particulier/m-pesa/service-financier/mes-paiements-par-mpesa",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "CF",
+      "operator": "Orange Centrafrique",
+      "brand": "Orange Money",
+      "menu": "#144#",
+      "source": "https://www.orangerca.com/fr/transfert-dargent-avec-orange-money.html",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "CG",
+      "operator": "MTN Congo",
+      "brand": "MTN MoMo",
+      "menu": "*105#",
+      "source": "https://www.mtn.cg/momo/particuliers/paiement-vers-un-merchant/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "CM",
+      "operator": "MTN Cameroon",
+      "brand": "MTN MoMo",
+      "menu": "*126#",
+      "source": "https://mtn.cm/fr/helppersonal/momo-account/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "DJ",
+      "operator": "Djibouti Telecom",
+      "brand": "D-Money",
+      "menu": "*111#",
+      "source": "https://www.d-money.dj/en",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "ET",
+      "operator": "Ethio telecom",
+      "brand": "telebirr",
+      "menu": "*127#",
+      "source": "https://www.ethiotelecom.et/telebirr/send-money-telebirr/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "GA",
+      "operator": "Airtel Gabon",
+      "brand": "Airtel Money",
+      "menu": "*150#",
+      "source": "https://www.airtel.ga/assets/pdf/conditions-abonnement.pdf",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "GH",
+      "operator": "MTN Ghana",
+      "brand": "MTN MoMo",
+      "menu": "*170#",
+      "source": "https://help-center.mtn.com.gh/hc/en-us/articles/5229783406354-How-do-I-send-money-to-another-MTN-MoMo-user",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "GM",
+      "operator": "Africell Gambia",
+      "brand": "Afrimoney",
+      "menu": "*777#",
+      "source": "https://www.africell.gm/afrimoney/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "GQ",
+      "operator": "Muni",
+      "brand": "Muni Dinero",
+      "menu": "*423#",
+      "source": "https://www.munidinero.com/en/our-services/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "KE",
+      "operator": "Safaricom",
+      "brand": "M-Pesa",
+      "menu": "*334#",
+      "source": "https://www.safaricom.co.ke/images/Downloads/M-Subscription-Terms-and-Conditions.pdf",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "LR",
+      "operator": "Orange Liberia",
+      "brand": "Orange Money",
+      "menu": "*144#",
+      "source": "https://www.orange.com.lr/en/orange-money/what-is-orange-money.html",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "LS",
+      "operator": "Vodacom Lesotho",
+      "brand": "M-Pesa",
+      "menu": "*111#",
+      "source": "https://www.vodacom.co.ls/terms-conditions/m-pesa-t-cs/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "MG",
+      "operator": "Airtel Madagascar",
+      "brand": "Airtel Money",
+      "menu": "*436*2*1#",
+      "source": "https://airtel.mg/airtelmoney/howItWork",
+      "kind": "guided_transfer_menu"
+    },
+    {
+      "iso": "ML",
+      "operator": "Orange Mali",
+      "brand": "Orange Money",
+      "menu": "#144#",
+      "source": "https://www.orangemali.com/fr/transfert/transfert-national.html",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "MW",
+      "operator": "Airtel Malawi",
+      "brand": "Airtel Money",
+      "menu": "*211#",
+      "source": "https://cdn-webportal.airtelstream.net/website/malawi/assets/images/opco/media/Press-Release-MRA-Airtel-Money-Partnership.pdf",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "MZ",
+      "operator": "Vodacom Mozambique",
+      "brand": "M-Pesa",
+      "menu": "*150#",
+      "source": "https://www.vm.co.mz/m-pesa/artigo/para-contas-m-pesa",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "NA",
+      "operator": "MTC Namibia",
+      "brand": "Maris",
+      "menu": "*140*682#",
+      "source": "https://www.mtc.com.na/applications/shortcodes/1630",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "NE",
+      "operator": "Zamani Telecom",
+      "brand": "Zamani Cash",
+      "menu": "#144#",
+      "source": "https://www.zamanitelecom.net/zamani-cash/presentation",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "RW",
+      "operator": "MTN Rwanda",
+      "brand": "MTN MoMo",
+      "menu": "*182#",
+      "source": "https://www.mtn.co.rw/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "SN",
+      "operator": "Orange Senegal",
+      "brand": "Orange Money",
+      "menu": "#144#",
+      "source": "https://www.orange.sn/assistance/tutoriels/transferts-entre-orange-money-et-les-banques-pi-spi",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "SZ",
+      "operator": "MTN Eswatini",
+      "brand": "MTN MoMo",
+      "menu": "*007#",
+      "source": "https://www.mtn.co.sz/momo/momo-transfer/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "TD",
+      "operator": "Airtel Chad",
+      "brand": "Airtel Money",
+      "menu": "*436#",
+      "source": "https://www.airtel.td/business",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "TG",
+      "operator": "Moov Africa Togo",
+      "brand": "Flooz",
+      "menu": "*155#",
+      "source": "https://moov-africa.tg/moov-money/marchand-moov-money-flooz/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "TG",
+      "operator": "Yas Togo",
+      "brand": "Mixx by Yas",
+      "menu": "*145*1#",
+      "source": "https://yas.tg/mixx-by-yas/",
+      "kind": "guided_transfer_menu"
+    },
+    {
+      "iso": "TZ",
+      "operator": "Vodacom Tanzania",
+      "brand": "M-Pesa",
+      "menu": "*150*00#",
+      "source": "https://vodacom.co.tz/m-pesa-terms",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "UG",
+      "operator": "MTN Uganda",
+      "brand": "MTN MoMo",
+      "menu": "*165#",
+      "source": "https://www.mtn.co.ug/momo/customer/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "ZM",
+      "operator": "MTN Zambia",
+      "brand": "MTN MoMo",
+      "menu": "*115#",
+      "source": "https://www.mtn.zm/sim-services-terms-and-conditions/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "ZW",
+      "operator": "Econet",
+      "brand": "EcoCash",
+      "menu": "*151#",
+      "source": "https://ecocash.co.zw/ecocash-send-money/",
+      "kind": "wallet_menu"
+    }
+  ]
+}

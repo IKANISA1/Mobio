@@ -1,0 +1,40 @@
+name: mobi_app
+description: "Mobio — Pan-African mobility utility for ride coordination, WhatsApp and mobile-money shortcuts."
+publish_to: 'none'
+version: 1.0.0+17
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mobi_design_system:
+    path: packages/design-system
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.5.4
+  supabase_flutter: ^2.12.0
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  config:
+    enable-swift-package-manager: false
+  uses-material-design: true
+  assets:
+    - assets/utility/
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/google_fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/google_fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/google_fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/google_fonts/Inter-700.ttf
+          weight: 700
