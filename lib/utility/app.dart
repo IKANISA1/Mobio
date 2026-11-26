@@ -1,22 +1,27 @@
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mobi_app/utility/board.dart';
+import 'package:mobi_app/utility/device_data.dart';
 import 'package:mobi_app/utility/models.dart';
+import 'package:mobi_app/utility/operator_catalog.dart';
 import 'package:mobi_app/utility/ride_board_screen.dart';
 import 'package:mobi_app/utility/tools_screen.dart';
 import 'package:mobi_design_system/mobi_design_system.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+enum _UtilityTab { tools, rides, setup }
+
 class MobioUtility extends StatelessWidget {
   const MobioUtility({
     super.key,
     required this.connectBoard,
+    this.rideBoardEnabled = true,
     this.loadLocal,
     this.saveLocal,
   });
   final Future<RideBoard?> Function() connectBoard;
+  final bool rideBoardEnabled;
   final Future<String?> Function()? loadLocal;
   final Future<void> Function(String)? saveLocal;
   @override
@@ -26,6 +31,7 @@ class MobioUtility extends StatelessWidget {
     darkTheme: AppTheme.darkTheme,
     home: _Home(
       connectBoard: connectBoard,
+      rideBoardEnabled: rideBoardEnabled,
       loadLocal: loadLocal,
       saveLocal: saveLocal,
     ),
@@ -33,8 +39,14 @@ class MobioUtility extends StatelessWidget {
 }
 
 class _Home extends StatefulWidget {
-  const _Home({required this.connectBoard, this.loadLocal, this.saveLocal});
+  const _Home({
+    required this.connectBoard,
+    required this.rideBoardEnabled,
+    this.loadLocal,
+    this.saveLocal,
+  });
   final Future<RideBoard?> Function() connectBoard;
+  final bool rideBoardEnabled;
   final Future<String?> Function()? loadLocal;
   final Future<void> Function(String)? saveLocal;
   @override
@@ -49,7 +61,7 @@ class _HomeState extends State<_Home> {
   final ussd = TextEditingController();
   final form = GlobalKey<FormState>();
   late final Future<UtilitySettings> saved;
-  late final Future<List<Map<String, dynamic>>> data;
+  late final Future<OperatorCatalog> data;
   Future<RideBoard?>? board;
   bool boardRetrying = false;
   final countries = africa.entries.toList()
@@ -58,7 +70,13 @@ class _HomeState extends State<_Home> {
   String? country;
   bool driver = false, passenger = false, saving = false;
   DriverMode mode = DriverMode.oneOff;
-  int tab = 0;
+  _UtilityTab tab = _UtilityTab.tools;
+  List<_UtilityTab> get tabs => [
+    _UtilityTab.tools,
+    if (widget.rideBoardEnabled) _UtilityTab.rides,
+    _UtilityTab.setup,
+  ];
+  bool restored = false;
 
   Future<UtilitySettings> restore() async {
     try {
@@ -86,14 +104,20 @@ class _HomeState extends State<_Home> {
   void initState() {
     super.initState();
     saved = restore().then((next) {
-      if (mounted) setSettings(next);
+      if (mounted) {
+        setState(() {
+          setSettings(next);
+          restored = true;
+        });
+      }
       return next;
     });
-    data = rootBundle.loadString('assets/utility/operator_menus.json').then((
-      s,
-    ) {
-      return (jsonDecode(s)['operators'] as List).cast<Map<String, dynamic>>();
-    });
+    data = rootBundle
+        .loadString('assets/utility/operator_menus.json')
+        .then(OperatorCatalog.parse);
+    // The catalog may finish before Tools renders, so attach an error
+    // listener immediately without hiding the error from its FutureBuilder.
+    data.ignore();
   }
 
   @override
@@ -136,6 +160,35 @@ class _HomeState extends State<_Home> {
       message('Saved on this device.');
     } on Exception {
       message('Could not save on this device.');
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
+  Future<void> manageDeviceData() async {
+    if (saving) return;
+    final clear = await showDialog<bool>(
+      context: context,
+      builder: (_) => const DeviceDataDialog(),
+    );
+    if (clear != true || !mounted || saving) return;
+    setState(() => saving = true);
+    try {
+      final saver = widget.saveLocal;
+      if (saver == null) {
+        await storage.remove(settingsKey);
+      } else {
+        await saver(const UtilitySettings().encode());
+      }
+      if (!mounted) return;
+      form.currentState?.reset();
+      setState(() {
+        setSettings(const UtilitySettings());
+        tab = _UtilityTab.tools;
+      });
+      message('Saved setup cleared from this device.');
+    } on Exception {
+      message('Could not clear saved setup on this device.');
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -189,7 +242,16 @@ class _HomeState extends State<_Home> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Mobio')),
+    appBar: AppBar(
+      title: const Text('Mobio'),
+      actions: [
+        IconButton(
+          tooltip: 'Privacy and device data',
+          onPressed: saving || !restored ? null : manageDeviceData,
+          icon: const Icon(Icons.privacy_tip_outlined),
+        ),
+      ],
+    ),
     body: FutureBuilder(
       future: saved,
       builder: (context, snapshot) {
@@ -197,14 +259,14 @@ class _HomeState extends State<_Home> {
           return const Center(child: CircularProgressIndicator());
         }
         return switch (tab) {
-          0 => UtilityToolsScreen(
+          _UtilityTab.tools => UtilityToolsScreen(
             settings: settings,
             data: data,
-            openSetup: () => setState(() => tab = 2),
+            openSetup: () => setState(() => tab = _UtilityTab.setup),
             copy: copy,
             dial: dial,
           ),
-          1 =>
+          _UtilityTab.rides =>
             settings.country == null
                 ? ListView(
                     padding: const EdgeInsets.all(16),
@@ -213,7 +275,8 @@ class _HomeState extends State<_Home> {
                         'Choose your country in Setup to view local rides.',
                       ),
                       TextButton(
-                        onPressed: () => setState(() => tab = 2),
+                        onPressed: () =>
+                            setState(() => tab = _UtilityTab.setup),
                         child: const Text('Open setup'),
                       ),
                     ],
@@ -248,20 +311,24 @@ class _HomeState extends State<_Home> {
                       );
                     },
                   ),
-          _ => setup(),
+          _UtilityTab.setup => setup(),
         };
       },
     ),
     bottomNavigationBar: NavigationBar(
-      selectedIndex: tab,
-      onDestinationSelected: (value) => setState(() => tab = value),
-      destinations: const [
-        NavigationDestination(icon: Icon(Icons.build_outlined), label: 'Tools'),
-        NavigationDestination(
-          icon: Icon(Icons.directions_car_outlined),
-          label: 'Rides',
+      selectedIndex: tabs.indexOf(tab),
+      onDestinationSelected: (value) => setState(() => tab = tabs[value]),
+      destinations: [
+        const NavigationDestination(
+          icon: Icon(Icons.build_outlined),
+          label: 'Tools',
         ),
-        NavigationDestination(
+        if (widget.rideBoardEnabled)
+          const NavigationDestination(
+            icon: Icon(Icons.directions_car_outlined),
+            label: 'Rides',
+          ),
+        const NavigationDestination(
           icon: Icon(Icons.settings_outlined),
           label: 'Setup',
         ),

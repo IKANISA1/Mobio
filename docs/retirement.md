@@ -14,4 +14,5 @@ with `[CF-Pages-Skip]` until an approved Utility cutover.
 Before switching domains or store listings, qualify the Utility preview, confirm
 Android and iOS signing continuity and test an upgrade from the published app.
 Preserve the existing public privacy and account-deletion URLs through the
-transition.
+transition. The [release gates](release-readiness.md) cover store disclosures,
+device checks, ride-board isolation and rollback.

@@ -72,6 +72,9 @@ class SupabaseRideBoard implements RideBoard {
         if (identical(_connecting, connecting)) _connecting = null;
       }
     }
+    if (client.auth.currentUser?.isAnonymous != true) {
+      throw StateError('Anonymous ride board session was not established.');
+    }
   }
 
   static const fields =

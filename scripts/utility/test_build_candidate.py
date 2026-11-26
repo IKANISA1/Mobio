@@ -46,6 +46,20 @@ class Gate(unittest.TestCase):
             with patch("build_candidate.subprocess.run") as invocation:
                 main(["web","--project-ref",REF,"--config",str(f),"--validate-only"])
                 invocation.assert_not_called()
+    def test_local_only_checks_without_any_backend_fields(self):
+        with patch("build_candidate.subprocess.run") as invocation:
+            main(["web", "--local-tools-only", "--validate-only"])
+            invocation.assert_not_called()
+
+    def test_local_only_refuses_even_one_backend_field(self):
+        for args in (["--project-ref", REF], ["--config", "never-open.json"]):
+            with self.subTest(args=args), self.assertRaises(SystemExit):
+                main(["web", "--local-tools-only", "--validate-only", *args])
+
+    def test_online_mode_refuses_a_missing_backend_field(self):
+        with self.assertRaises(SystemExit):
+            main(["web", "--project-ref", REF, "--validate-only"])
+
     def test_android_signing_remains_required(self):
         with tempfile.TemporaryDirectory() as d:
             f=Path(d)/"public.json"; f.write_text(json.dumps(CFG))

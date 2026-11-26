@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build, but never publish, a candidate wired to the isolated Mobio Utility project."""
+"""Build, but never publish, a local-tools or isolated ride-board candidate."""
 import argparse
 import hashlib
 import json
@@ -47,15 +47,24 @@ def candidate_output(root, target):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("target", choices=tuple(APP_OUTPUTS))
-    p.add_argument("--project-ref", required=True, help="Reference of the approved dedicated utility project")
-    p.add_argument("--config", type=Path, required=True, help="JSON containing only the two documented public Dart fields")
+    p.add_argument("--local-tools-only", action="store_true", help="Compile without ride-board configuration")
+    p.add_argument("--project-ref", help="Reference of the approved dedicated utility project")
+    p.add_argument("--config", type=Path, help="JSON containing only the two documented public Dart fields")
     p.add_argument("--flutter", default=os.environ.get("FLUTTER_BIN", "flutter"))
     p.add_argument("--receipt", type=Path, help="New JSON receipt with no values or credentials")
     p.add_argument("--validate-only", action="store_true", help="Offline shape validation; never claims hosted auth")
     a=p.parse_args(argv)
-    config=public_config(json.loads(a.config.read_text()),a.project_ref)
+    if a.local_tools_only:
+        if a.project_ref is not None or a.config is not None:
+            p.error("Local tools must not include a ride-board project or config.")
+        config = {}
+    else:
+        if a.project_ref is None or a.config is None:
+            p.error("Select --local-tools-only or provide both --project-ref and --config.")
+        config = public_config(json.loads(a.config.read_text()), a.project_ref)
+    mode = "local_tools_only" if a.local_tools_only else "isolated_ride_board"
     if a.validate_only:
-        print("Utility public configuration shape valid. No cloud or device check performed.")
+        print(f"Utility {mode} configuration valid. No cloud or device check performed.")
         return
     root=Path(__file__).resolve().parents[2]
     # Preserve the original Android release signing requirement.
@@ -71,8 +80,12 @@ def main(argv=None):
     output=candidate_output(root,a.target)
     with tempfile.TemporaryDirectory(prefix="mobio-utility-public-defines-") as working:
         f=Path(working)/"public.json"; f.write_text(json.dumps(config),encoding="utf-8"); f.chmod(0o600)
-        subprocess.run([a.flutter,"build",a.target,"--release","--no-pub",f"--dart-define-from-file={f}"],
-                       cwd=root,check=True)
+        args = [a.flutter, "build", a.target, "--release", "--no-pub"]
+        if a.target == "web":
+            args.append("--no-web-resources-cdn")
+        if config:
+            args.append(f"--dart-define-from-file={f}")
+        subprocess.run(args, cwd=root, check=True)
     if not output.is_file() or output.stat().st_size<=0:
         raise RuntimeError("Flutter did not leave the expected candidate artifact.")
     # Index fingerprint documents only the web entry. Retain a per-file manifest for entire web bundle.
@@ -83,7 +96,7 @@ def main(argv=None):
             raise RuntimeError("Web output contains stale or incomplete operator assets; run a clean checkout build.")
     else:
         artifacts={APP_OUTPUTS[a.target]:sha256_file(output)}
-    evidence={"source":rev,"target":a.target,"state":"built_not_deployed",
+    evidence={"source":rev,"target":a.target,"mode":mode,"state":"built_not_deployed",
         "public_config_sha256":{k:hashlib.sha256(v.encode()).hexdigest() for k,v in config.items()},
         "artifact_sha256":artifacts,"device_or_host_verification":"not_run"}
     if receipt is not None:

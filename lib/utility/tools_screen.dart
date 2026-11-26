@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mobi_app/utility/models.dart';
+import 'package:mobi_app/utility/operator_catalog.dart';
 
 /// Renders device-local shortcuts and the carrier reference for the chosen country.
 class UtilityToolsScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class UtilityToolsScreen extends StatelessWidget {
   });
 
   final UtilitySettings settings;
-  final Future<List<Map<String, dynamic>>> data;
+  final Future<OperatorCatalog> data;
   final VoidCallback openSetup;
   final Future<void> Function(String) copy;
   final Future<void> Function() dial;
@@ -96,10 +97,13 @@ class UtilityToolsScreen extends StatelessWidget {
           FutureBuilder(
             future: data,
             builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return const Text(
+                  'Could not load carrier references. Manual entry still works.',
+                );
+              }
               if (!snapshot.hasData) return const SizedBox.shrink();
-              final rows = snapshot.data!.where(
-                (row) => row['iso'] == selected,
-              );
+              final rows = snapshot.data!.forCountry(selected);
               if (rows.isEmpty) {
                 return const Text(
                   'No carrier-sourced menu listed for this country. Manual entry still works.',
@@ -113,11 +117,11 @@ class UtilityToolsScreen extends StatelessWidget {
                 children: rows
                     .map(
                       (row) => ListTile(
-                        title: Text('${row['brand']} · ${row['operator']}'),
+                        title: Text('${row.brand} · ${row.operator}'),
                         subtitle: Text(
-                          row['kind'] == 'guided_transfer_menu'
-                              ? 'Guided transfer menu: ${row['menu']}'
-                              : 'Wallet menu: ${row['menu']}',
+                          row.kind == OperatorMenuKind.guidedTransfer
+                              ? 'Guided transfer menu: ${row.code}'
+                              : 'Wallet menu: ${row.code}',
                         ),
                       ),
                     )

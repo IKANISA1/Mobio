@@ -52,3 +52,8 @@ publish or use production credentials. To rerun the source and packaging
 boundary tests locally:
 
     python3 -m unittest discover -s scripts/utility
+
+For a build with the optional online ride board deliberately disabled, use the
+candidate builder’s `--local-tools-only` mode. In-app **Privacy and device
+data** explains handoffs and can clear stored setup without touching online
+ride posts. See the [release gates](docs/release-readiness.md) before publishing.
