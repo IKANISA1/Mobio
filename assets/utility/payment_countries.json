@@ -1,0 +1,272 @@
+{
+  "AO": {
+    "label": "Angola",
+    "currency": "AOA",
+    "decimals": 2
+  },
+  "BF": {
+    "label": "Burkina Faso",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "BI": {
+    "label": "Burundi",
+    "currency": "BIF",
+    "decimals": 0
+  },
+  "BJ": {
+    "label": "Benin",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "BW": {
+    "label": "Botswana",
+    "currency": "BWP",
+    "decimals": 2
+  },
+  "CD": {
+    "label": "Congo (Kinshasa)",
+    "currency": "CDF",
+    "decimals": 2
+  },
+  "CF": {
+    "label": "Central African Republic",
+    "currency": "XAF",
+    "decimals": 0
+  },
+  "CG": {
+    "label": "Congo (Brazzaville)",
+    "currency": "XAF",
+    "decimals": 0
+  },
+  "CI": {
+    "label": "Côte d’Ivoire",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "CM": {
+    "label": "Cameroon",
+    "currency": "XAF",
+    "decimals": 0
+  },
+  "CV": {
+    "label": "Cabo Verde",
+    "currency": "CVE",
+    "decimals": 2
+  },
+  "DJ": {
+    "label": "Djibouti",
+    "currency": "DJF",
+    "decimals": 0
+  },
+  "DZ": {
+    "label": "Algeria",
+    "currency": "DZD",
+    "decimals": 2
+  },
+  "EG": {
+    "label": "Egypt",
+    "currency": "EGP",
+    "decimals": 2
+  },
+  "ER": {
+    "label": "Eritrea",
+    "currency": "ERN",
+    "decimals": 2
+  },
+  "ET": {
+    "label": "Ethiopia",
+    "currency": "ETB",
+    "decimals": 2
+  },
+  "GA": {
+    "label": "Gabon",
+    "currency": "XAF",
+    "decimals": 0
+  },
+  "GH": {
+    "label": "Ghana",
+    "currency": "GHS",
+    "decimals": 2
+  },
+  "GM": {
+    "label": "Gambia",
+    "currency": "GMD",
+    "decimals": 2
+  },
+  "GN": {
+    "label": "Guinea",
+    "currency": "GNF",
+    "decimals": 0
+  },
+  "GQ": {
+    "label": "Equatorial Guinea",
+    "currency": "XAF",
+    "decimals": 0
+  },
+  "GW": {
+    "label": "Guinea-Bissau",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "KE": {
+    "label": "Kenya",
+    "currency": "KES",
+    "decimals": 2
+  },
+  "KM": {
+    "label": "Comoros",
+    "currency": "KMF",
+    "decimals": 0
+  },
+  "LR": {
+    "label": "Liberia",
+    "currency": "LRD",
+    "decimals": 2
+  },
+  "LS": {
+    "label": "Lesotho",
+    "currency": "LSL",
+    "decimals": 2
+  },
+  "LY": {
+    "label": "Libya",
+    "currency": "LYD",
+    "decimals": 3
+  },
+  "MA": {
+    "label": "Morocco",
+    "currency": "MAD",
+    "decimals": 2
+  },
+  "MG": {
+    "label": "Madagascar",
+    "currency": "MGA",
+    "decimals": 2
+  },
+  "ML": {
+    "label": "Mali",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "MR": {
+    "label": "Mauritania",
+    "currency": "MRU",
+    "decimals": 2
+  },
+  "MU": {
+    "label": "Mauritius",
+    "currency": "MUR",
+    "decimals": 2
+  },
+  "MW": {
+    "label": "Malawi",
+    "currency": "MWK",
+    "decimals": 2
+  },
+  "MZ": {
+    "label": "Mozambique",
+    "currency": "MZN",
+    "decimals": 2
+  },
+  "NA": {
+    "label": "Namibia",
+    "currency": "NAD",
+    "decimals": 2
+  },
+  "NE": {
+    "label": "Niger",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "NG": {
+    "label": "Nigeria",
+    "currency": "NGN",
+    "decimals": 2
+  },
+  "RW": {
+    "label": "Rwanda",
+    "currency": "RWF",
+    "decimals": 0
+  },
+  "SC": {
+    "label": "Seychelles",
+    "currency": "SCR",
+    "decimals": 2
+  },
+  "SD": {
+    "label": "Sudan",
+    "currency": "SDG",
+    "decimals": 2
+  },
+  "SL": {
+    "label": "Sierra Leone",
+    "currency": "SLE",
+    "decimals": 2
+  },
+  "SN": {
+    "label": "Senegal",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "SO": {
+    "label": "Somalia",
+    "currency": "SOS",
+    "decimals": 2
+  },
+  "SS": {
+    "label": "South Sudan",
+    "currency": "SSP",
+    "decimals": 2
+  },
+  "ST": {
+    "label": "São Tomé and Príncipe",
+    "currency": "STN",
+    "decimals": 2
+  },
+  "SZ": {
+    "label": "Eswatini",
+    "currency": "SZL",
+    "decimals": 2
+  },
+  "TD": {
+    "label": "Chad",
+    "currency": "XAF",
+    "decimals": 0
+  },
+  "TG": {
+    "label": "Togo",
+    "currency": "XOF",
+    "decimals": 0
+  },
+  "TN": {
+    "label": "Tunisia",
+    "currency": "TND",
+    "decimals": 3
+  },
+  "TZ": {
+    "label": "Tanzania",
+    "currency": "TZS",
+    "decimals": 2
+  },
+  "UG": {
+    "label": "Uganda",
+    "currency": "UGX",
+    "decimals": 0
+  },
+  "ZA": {
+    "label": "South Africa",
+    "currency": "ZAR",
+    "decimals": 2
+  },
+  "ZM": {
+    "label": "Zambia",
+    "currency": "ZMW",
+    "decimals": 2
+  },
+  "ZW": {
+    "label": "Zimbabwe",
+    "currency": "ZWG",
+    "decimals": 2
+  }
+}

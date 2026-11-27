@@ -57,3 +57,7 @@ For a build with the optional online ride board deliberately disabled, use the
 candidate builder’s `--local-tools-only` mode. In-app **Privacy and device
 data** explains handoffs and can clear stored setup without touching online
 ride posts. See the [release gates](docs/release-readiness.md) before publishing.
+
+### BioPay (54 African markets)
+
+Pay or request from a selected contact with an operator-menu handoff and a user-controlled share flow. See [BioPay](docs/biopay.md) for platform limits and request-link configuration.

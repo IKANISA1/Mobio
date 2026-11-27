@@ -12,6 +12,7 @@ import tempfile
 URL = "MOBIO_UTILITY_SUPABASE_URL"
 KEY = "MOBIO_UTILITY_SUPABASE_PUBLISHABLE_KEY"
 PUBLIC_NAMES = {URL, KEY}
+PAYMENT = "MOBIO_PAYMENT_REQUEST_ORIGIN"
 APP_OUTPUTS = {"apk":"build/app/outputs/flutter-apk/app-release.apk",
                "appbundle":"build/app/outputs/bundle/release/app-release.aab",
                "web":"build/web/index.html"}
@@ -26,6 +27,11 @@ def public_config(blob, expected_ref):
     if not isinstance(blob[KEY], str) or not re.fullmatch(r"sb_publishable_[A-Za-z0-9_-]{16,180}", blob[KEY]):
         raise ValueError("A project publishable key is required; backend keys and JWTs are rejected.")
     return {key: blob[key] for key in sorted(PUBLIC_NAMES)}
+
+def payment_origin(value):
+    if not re.fullmatch(r"https://[a-z0-9-]+(?:\.[a-z0-9-]+)+/?", value):
+        raise ValueError("BioPay needs the exact verified HTTPS origin without a path, query or fragment.")
+    return value.rstrip("/")
 
 def sha256_file(path):
     with Path(path).open("rb") as reader:
@@ -50,6 +56,7 @@ def main(argv=None):
     p.add_argument("--local-tools-only", action="store_true", help="Compile without ride-board configuration")
     p.add_argument("--project-ref", help="Reference of the approved dedicated utility project")
     p.add_argument("--config", type=Path, help="JSON containing only the two documented public Dart fields")
+    p.add_argument("--payment-request-origin", help="Verified HTTPS Mobio recipient-page origin (optional)")
     p.add_argument("--flutter", default=os.environ.get("FLUTTER_BIN", "flutter"))
     p.add_argument("--receipt", type=Path, help="New JSON receipt with no values or credentials")
     p.add_argument("--validate-only", action="store_true", help="Offline shape validation; never claims hosted auth")
@@ -63,6 +70,8 @@ def main(argv=None):
             p.error("Select --local-tools-only or provide both --project-ref and --config.")
         config = public_config(json.loads(a.config.read_text()), a.project_ref)
     mode = "local_tools_only" if a.local_tools_only else "isolated_ride_board"
+    if a.payment_request_origin is not None:
+        config[PAYMENT] = payment_origin(a.payment_request_origin)
     if a.validate_only:
         print(f"Utility {mode} configuration valid. No cloud or device check performed.")
         return
@@ -94,6 +103,8 @@ def main(argv=None):
         artifacts={str(f.relative_to(web)):sha256_file(f) for f in sorted(web.rglob("*")) if f.is_file()}
         if "assets/assets/utility/momo_worksheet.json" in artifacts or "assets/assets/utility/operator_menus.json" not in artifacts:
             raise RuntimeError("Web output contains stale or incomplete operator assets; run a clean checkout build.")
+        if not {"momo-request/index.html","momo-request/request.js","momo-request/request.css","assets/assets/utility/payment_countries.json"} <= artifacts.keys():
+            raise RuntimeError("Web output is missing the BioPay recipient page.")
     else:
         artifacts={APP_OUTPUTS[a.target]:sha256_file(output)}
     evidence={"source":rev,"target":a.target,"mode":mode,"state":"built_not_deployed",

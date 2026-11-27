@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:mobi_app/utility/biopay.dart';
+import 'package:mobi_app/utility/biopay_screen.dart';
 import 'package:mobi_app/utility/board.dart';
 import 'package:mobi_app/utility/device_data.dart';
 import 'package:mobi_app/utility/models.dart';
@@ -17,12 +19,18 @@ class MobioUtility extends StatelessWidget {
     super.key,
     required this.connectBoard,
     this.rideBoardEnabled = true,
+    this.bioPayRequestOrigin = const String.fromEnvironment(
+      'MOBIO_PAYMENT_REQUEST_ORIGIN',
+    ),
     this.loadLocal,
+    this.loadPaymentDirectory,
     this.saveLocal,
   });
   final Future<RideBoard?> Function() connectBoard;
   final bool rideBoardEnabled;
+  final String bioPayRequestOrigin;
   final Future<String?> Function()? loadLocal;
+  final Future<PaymentDirectory> Function()? loadPaymentDirectory;
   final Future<void> Function(String)? saveLocal;
   @override
   Widget build(BuildContext context) => MaterialApp(
@@ -32,7 +40,9 @@ class MobioUtility extends StatelessWidget {
     home: _Home(
       connectBoard: connectBoard,
       rideBoardEnabled: rideBoardEnabled,
+      bioPayRequestOrigin: paymentRequestOrigin(bioPayRequestOrigin),
       loadLocal: loadLocal,
+      loadPaymentDirectory: loadPaymentDirectory,
       saveLocal: saveLocal,
     ),
   );
@@ -42,12 +52,16 @@ class _Home extends StatefulWidget {
   const _Home({
     required this.connectBoard,
     required this.rideBoardEnabled,
+    required this.bioPayRequestOrigin,
     this.loadLocal,
+    this.loadPaymentDirectory,
     this.saveLocal,
   });
   final Future<RideBoard?> Function() connectBoard;
   final bool rideBoardEnabled;
+  final Uri? bioPayRequestOrigin;
   final Future<String?> Function()? loadLocal;
+  final Future<PaymentDirectory> Function()? loadPaymentDirectory;
   final Future<void> Function(String)? saveLocal;
   @override
   State<_Home> createState() => _HomeState();
@@ -62,6 +76,8 @@ class _HomeState extends State<_Home> {
   final form = GlobalKey<FormState>();
   late final Future<UtilitySettings> saved;
   late final Future<OperatorCatalog> data;
+  late final Future<PaymentDirectory> paymentData =
+      widget.loadPaymentDirectory?.call() ?? PaymentDirectory.load(data);
   Future<RideBoard?>? board;
   bool boardRetrying = false;
   final countries = africa.entries.toList()
@@ -265,6 +281,26 @@ class _HomeState extends State<_Home> {
             openSetup: () => setState(() => tab = _UtilityTab.setup),
             copy: copy,
             dial: dial,
+            openBioPay: (request) => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (pageContext) {
+                  final theme = Theme.of(pageContext);
+                  final palette = MobiFamilyPalette.resolve(
+                    MobiVisualFamily.payments,
+                    theme.brightness,
+                  );
+                  return Theme(
+                    data: palette.apply(theme),
+                    child: BioPayScreen(
+                      request: request,
+                      settings: settings,
+                      directory: paymentData,
+                      requestOrigin: widget.bioPayRequestOrigin,
+                    ),
+                  );
+                },
+              ),
+            ),
           ),
           _UtilityTab.rides =>
             settings.country == null

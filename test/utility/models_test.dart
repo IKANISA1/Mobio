@@ -82,8 +82,8 @@ void main() {
     final records = (source['operators'] as List).cast<Map<String, dynamic>>();
     final isos = records.map((r) => r['iso']).toSet();
     expect(source['basis'], 'operator_documented_not_tested_on_device');
-    expect(records.length, 33);
-    expect(isos.length, 32);
+    expect(records.length, 49);
+    expect(isos.length, 47);
     expect(africa.keys, containsAll(isos));
     expect(File('assets/utility/momo_worksheet.json').existsSync(), isFalse);
     for (final row in records) {

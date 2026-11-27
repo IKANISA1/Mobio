@@ -11,9 +11,11 @@
    stay on the device. Only a deliberately published ride exposes its
    manually entered WhatsApp number. Do not imply identity is verified.
 4. Only source-documented carrier menus can be displayed; do not ship raw
-   worksheet recipient or merchant examples or generate payment templates. A user-entered code can be copied or opened in the
+   worksheet recipient or merchant examples or generate direct-dial payment templates. A user-entered code can be copied or opened in the
    Android dialer; Mobio neither makes a call nor reads payment status.
 5. Never enable utility anonymous access on legacy tables without evidenced
    isolation. Use the utility schema only on its dedicated approved target.
    Do not migrate identities, contact details or biometric data. Historical
    artifacts and separately operated systems remain outside this app release.
+
+6. BioPay may use the system phone-number picker for deliberate payment drafts across the listed African countries. Keep the selected contact ephemeral. Only share when the user chooses a destination. Use documented carrier wallet menus, not synthesized phone-and-amount codes. [BioPay release controls](docs/biopay.md) apply.

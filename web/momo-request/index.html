@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Mobio BioPay · Payment request</title>
+  <link rel="stylesheet" href="/momo-request/request.css">
+  <script type="module" src="/momo-request/request.js"></script>
+</head>
+<body>
+  <main>
+    <p class="brand">Mobio · BioPay</p>
+    <h1>Mobile money request</h1>
+    <p id="error" role="status">Checking the payment request…</p>
+    <section id="request" hidden>
+      <p class="amount"><span id="amount"></span> <span id="currency"></span></p>
+      <p>Payment country: <strong id="country"></strong></p>
+      <p>Receiving mobile number: <strong id="number"></strong></p>
+      <div class="actions">
+        <button id="copy-number" type="button">Copy number</button>
+        <button id="copy-amount" type="button">Copy amount</button>
+      </div>
+      <p>Verify the request with the sender. Use your own operator and confirm the currency, number and amount in its menu before paying.</p>
+      <label for="operator">Your wallet operator</label>
+      <select id="operator"><option value="">Choose an operator</option></select>
+      <p id="menu"></p>
+      <p><a id="dial" hidden>Open wallet dialer</a></p>
+      <p>Mobio does not verify the wallet, charge you or confirm payment. Never share your PIN.</p>
+      <p id="status" role="status"></p>
+    </section>
+    <noscript>Enable JavaScript or ask the sender to share the number and amount directly.</noscript>
+  </main>
+</body>
+</html>

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from build_candidate import KEY, URL, main, public_config, candidate_output
+from build_candidate import KEY, URL, main, public_config, candidate_output, payment_origin
 
 REF = "abcdefghijklmnopqrst"
 CFG = {URL: f"https://{REF}.supabase.co", KEY:"sb_publishable_"+"a"*28}
@@ -59,6 +59,16 @@ class Gate(unittest.TestCase):
     def test_online_mode_refuses_a_missing_backend_field(self):
         with self.assertRaises(SystemExit):
             main(["web", "--project-ref", REF, "--validate-only"])
+
+    def test_payment_link_origin_is_separate_from_ride_board_config(self):
+        self.assertEqual(payment_origin("https://payments.example/"),"https://payments.example")
+        for unsafe in ("http://payments.example","https://user@payments.example","https://payments.example/pay",
+                       "https://payments.example:8443","https://payments.example?recipient=person"):
+            with self.subTest(unsafe=unsafe), self.assertRaises(ValueError):
+                payment_origin(unsafe)
+        with patch("build_candidate.subprocess.run") as invocation:
+            main(["web","--local-tools-only","--payment-request-origin","https://payments.example","--validate-only"])
+            invocation.assert_not_called()
 
     def test_android_signing_remains_required(self):
         with tempfile.TemporaryDirectory() as d:

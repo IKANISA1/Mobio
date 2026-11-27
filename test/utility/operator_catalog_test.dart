@@ -11,7 +11,12 @@ Map<String, dynamic> catalogJson() =>
 void main() {
   test('catalog indexes documented menus and keeps its results read-only', () {
     final catalog = OperatorCatalog.parse(jsonEncode(catalogJson()));
-    expect(catalog.forCountry('RW').single.code, '*182#');
+    expect(catalog.forCountry('RW').map((row) => row.code).toSet(), {'*182#'});
+    expect(
+      catalog.forCountry('TG').map((row) => row.code),
+      containsAll(['*155#', '*145*1#']),
+    );
+    expect(catalog.forCountry('KM').single.code, '#444*1*2#');
     expect(catalog.forCountry('XX'), isEmpty);
     expect(() => catalog.forCountry('RW').clear(), throwsUnsupportedError);
   });

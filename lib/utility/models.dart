@@ -16,7 +16,9 @@ String? ussdCode(String input) {
   final value = input.trim();
   // Accept star-led USSD or a simple hash-led carrier menu, e.g. #144#.
   return value.length <= 48 &&
-          RegExp(r'^(?:\*[0-9]+(?:\*[0-9]+)*|#[0-9]{3,6})#$').hasMatch(value)
+          RegExp(
+            r'^(?:\*[0-9]+(?:\*[0-9]+)*|#[0-9]{3,6}(?:\*[0-9]+)*)#$',
+          ).hasMatch(value)
       ? value
       : null;
 }

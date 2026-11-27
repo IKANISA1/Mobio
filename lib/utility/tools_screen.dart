@@ -12,6 +12,7 @@ class UtilityToolsScreen extends StatelessWidget {
     required this.openSetup,
     required this.copy,
     required this.dial,
+    required this.openBioPay,
   });
 
   final UtilitySettings settings;
@@ -19,6 +20,31 @@ class UtilityToolsScreen extends StatelessWidget {
   final VoidCallback openSetup;
   final Future<void> Function(String) copy;
   final Future<void> Function() dial;
+  final void Function(bool request) openBioPay;
+
+  Widget bioPayCard() => Card(
+    child: Column(
+      children: [
+        const ListTile(
+          title: Text('BioPay'),
+          subtitle: Text('Mobile money'),
+          leading: Icon(Icons.account_balance_wallet_outlined),
+        ),
+        ListTile(
+          title: const Text('Pay a contact'),
+          leading: const Icon(Icons.arrow_outward),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openBioPay(false),
+        ),
+        ListTile(
+          title: const Text('Request payment'),
+          leading: const Icon(Icons.call_received),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openBioPay(true),
+        ),
+      ],
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +63,7 @@ class UtilityToolsScreen extends StatelessWidget {
           onPressed: openSetup,
           child: const Text('Set up country and shortcuts'),
         ),
+        if (selected != null) bioPayCard(),
         ListTile(
           title: const Text('WhatsApp'),
           subtitle: Text(
@@ -87,6 +114,7 @@ class UtilityToolsScreen extends StatelessWidget {
             !kIsWeb &&
             defaultTargetPlatform == TargetPlatform.android)
           FilledButton(onPressed: dial, child: const Text('Open in dialer')),
+        if (selected == null) bioPayCard(),
         const Padding(
           padding: EdgeInsets.symmetric(vertical: 12),
           child: Text(

@@ -1,6 +1,6 @@
 {
   "basis": "operator_documented_not_tested_on_device",
-  "checked": "2026-11-25",
+  "checked": "2026-11-27",
   "operators": [
     {
       "iso": "AO",
@@ -16,6 +16,14 @@
       "brand": "Orange Money",
       "menu": "*144#",
       "source": "https://www.orange.bf/fr/codes-utiles-new.html",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "BI",
+      "operator": "Lumitel",
+      "brand": "Lumicash / BePAY",
+      "menu": "*163#",
+      "source": "https://play.google.com/store/apps/details?id=bi.lumitel.lumicashchannel",
       "kind": "wallet_menu"
     },
     {
@@ -59,6 +67,14 @@
       "kind": "wallet_menu"
     },
     {
+      "iso": "CI",
+      "operator": "Orange Côte d’Ivoire",
+      "brand": "Orange Money",
+      "menu": "#144#",
+      "source": "https://www.orange.ci/fr/code-pratique-orange-money.html",
+      "kind": "wallet_menu"
+    },
+    {
       "iso": "CM",
       "operator": "MTN Cameroon",
       "brand": "MTN MoMo",
@@ -73,6 +89,14 @@
       "menu": "*111#",
       "source": "https://www.d-money.dj/en",
       "kind": "wallet_menu"
+    },
+    {
+      "iso": "EG",
+      "operator": "Vodafone Egypt",
+      "brand": "Vodafone Cash",
+      "menu": "*9*7#",
+      "source": "https://web.vodafone.com.eg/en/money-transfer",
+      "kind": "guided_transfer_menu"
     },
     {
       "iso": "ET",
@@ -115,12 +139,28 @@
       "kind": "wallet_menu"
     },
     {
+      "iso": "GW",
+      "operator": "Orange Bissau",
+      "brand": "Orange Money",
+      "menu": "#144#",
+      "source": "https://www.orange-bissau.com/pt/apresentacao-do-servico-orange-money.html",
+      "kind": "wallet_menu"
+    },
+    {
       "iso": "KE",
       "operator": "Safaricom",
       "brand": "M-Pesa",
       "menu": "*334#",
       "source": "https://www.safaricom.co.ke/images/Downloads/M-Subscription-Terms-and-Conditions.pdf",
       "kind": "wallet_menu"
+    },
+    {
+      "iso": "KM",
+      "operator": "Yas Comores",
+      "brand": "MVola",
+      "menu": "#444*1*2#",
+      "source": "https://www.mvola.km/transferts-locaux/",
+      "kind": "guided_transfer_menu"
     },
     {
       "iso": "LR",
@@ -139,6 +179,22 @@
       "kind": "wallet_menu"
     },
     {
+      "iso": "LY",
+      "operator": "Almadar Aljadid",
+      "brand": "Sadad",
+      "menu": "*666#",
+      "source": "https://sadad.almadar.ly/PDF/Catlog.pdf",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "MA",
+      "operator": "Orange Maroc",
+      "brand": "Orange Money",
+      "menu": "#144#",
+      "source": "https://www.orange.ma/orangemoney/Pratique/144",
+      "kind": "wallet_menu"
+    },
+    {
       "iso": "MG",
       "operator": "Airtel Madagascar",
       "brand": "Airtel Money",
@@ -152,6 +208,14 @@
       "brand": "Orange Money",
       "menu": "#144#",
       "source": "https://www.orangemali.com/fr/transfert/transfert-national.html",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "MR",
+      "operator": "Banque Populaire de Mauritanie",
+      "brand": "Bankily",
+      "menu": "*888#",
+      "source": "https://www.bankily.mr/bankily-ussd/",
       "kind": "wallet_menu"
     },
     {
@@ -187,6 +251,22 @@
       "kind": "wallet_menu"
     },
     {
+      "iso": "NG",
+      "operator": "Airtel Nigeria / SmartCash PSB",
+      "brand": "SmartCash PSB",
+      "menu": "*939#",
+      "source": "https://www.smartcashpsb.ng/faq",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "RW",
+      "operator": "Airtel Rwanda",
+      "brand": "Airtel Money",
+      "menu": "*182#",
+      "source": "https://kycuat.airtel.co.rw/assets/pdf/Airtel_Money_Customer_Service_Chatter.pdf",
+      "kind": "wallet_menu"
+    },
+    {
       "iso": "RW",
       "operator": "MTN Rwanda",
       "brand": "MTN MoMo",
@@ -195,11 +275,43 @@
       "kind": "wallet_menu"
     },
     {
+      "iso": "SD",
+      "operator": "Zain Sudan",
+      "brand": "Bede",
+      "menu": "*800#",
+      "source": "https://bede.sd/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "SL",
+      "operator": "Africell Sierra Leone",
+      "brand": "Afrimoney",
+      "menu": "*161#",
+      "source": "https://www.africell.sl/afrimoney/",
+      "kind": "wallet_menu"
+    },
+    {
       "iso": "SN",
       "operator": "Orange Senegal",
       "brand": "Orange Money",
       "menu": "#144#",
       "source": "https://www.orange.sn/assistance/tutoriels/transferts-entre-orange-money-et-les-banques-pi-spi",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "SO",
+      "operator": "Golis Telecom Somalia",
+      "brand": "Sahal",
+      "menu": "*888#",
+      "source": "https://golistelecom.com/sahal/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "SS",
+      "operator": "mGURUSH / Zain South Sudan",
+      "brand": "mGURUSH",
+      "menu": "*355#",
+      "source": "https://www.mgurush.com/offerings.html",
       "kind": "wallet_menu"
     },
     {
@@ -235,6 +347,14 @@
       "kind": "guided_transfer_menu"
     },
     {
+      "iso": "TN",
+      "operator": "Ooredoo Tunisia",
+      "brand": "Mobiflouss",
+      "menu": "*112#",
+      "source": "https://www.ooredoo.tn/Personal/en/content/98-service-mobiflouss",
+      "kind": "wallet_menu"
+    },
+    {
       "iso": "TZ",
       "operator": "Vodacom Tanzania",
       "brand": "M-Pesa",
@@ -248,6 +368,14 @@
       "brand": "MTN MoMo",
       "menu": "*165#",
       "source": "https://www.mtn.co.ug/momo/customer/",
+      "kind": "wallet_menu"
+    },
+    {
+      "iso": "ZA",
+      "operator": "MTN South Africa",
+      "brand": "MoMo",
+      "menu": "*120*151#",
+      "source": "https://www.mtnmomo.co.za/move-with-momo",
       "kind": "wallet_menu"
     },
     {

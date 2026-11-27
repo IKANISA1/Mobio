@@ -33,4 +33,5 @@ jobs:
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub
       - run: python3 -m unittest discover -s scripts/utility
+      - run: node --test scripts/utility/test_biopay_link.mjs
       - run: flutter build web --no-pub --no-web-resources-cdn

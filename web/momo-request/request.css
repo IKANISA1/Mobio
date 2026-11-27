@@ -1,0 +1,12 @@
+:root { color-scheme: dark; font: 1rem/1.55 system-ui, sans-serif; color: #fff; background: #17122a; }
+body { margin: 0; }
+main { box-sizing: border-box; max-width: 38rem; margin: auto; padding: clamp(1rem, 6vw, 3rem); overflow-wrap: anywhere; }
+.brand { color: #ded0ff; font-weight: 600; }
+h1, .amount { line-height: 1.12; font-size: clamp(2rem, 8vw, 3.1rem); margin: .45em 0; font-weight: 750; }
+.amount { color: #ded0ff; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+button, a { font: inherit; font-weight: 650; box-sizing: border-box; min-height: 44px; border-radius: 14px; border: 1px solid #bda2ff; background: #2d1b49; color: #fff; padding: .6rem 1rem; cursor: pointer; }
+a:not([hidden]) { display: inline-block; }
+:focus-visible { outline: 3px solid #e8d9ff; outline-offset: 4px; }
+
+select { display: block; max-width: 100%; min-height: 44px; margin: .45em 0; font: inherit; }
