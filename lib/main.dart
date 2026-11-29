@@ -21,7 +21,7 @@ Future<RideBoard?> _board() async {
   if (!_boardEnabled) return null;
   await Supabase.initialize(
     url: _boardUrl,
-    anonKey: _boardKey,
+    publishableKey: _boardKey,
     authOptions: FlutterAuthClientOptions(
       detectSessionInUri: false,
       localStorage: SharedPreferencesLocalStorage(
