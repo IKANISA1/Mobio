@@ -10,6 +10,17 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 
 
 class UtilitySourceBoundary(unittest.TestCase):
+    def test_biopay_coverage_documentation_matches_bundled_catalog(self):
+        asset = ROOT / "assets/utility"
+        market_ids = set(json.loads((asset / "payment_countries.json").read_text()))
+        rows = json.loads((asset / "operator_menus.json").read_text())["operators"]
+        documented_ids = {row["iso"] for row in rows}
+        self.assertLessEqual(documented_ids, market_ids)
+        doc = (ROOT / "docs/biopay.md").read_text()
+        self.assertIn(f"All {len(market_ids)} markets remain selectable.", doc)
+        self.assertIn(f"in {len(documented_ids)} markets ({len(rows)} operator rows).", doc)
+        self.assertIn("docs/biopay.md#catalog-gaps", (ROOT / "README.md").read_text())
+
     def test_retired_apps_and_deployment_routes_are_absent(self):
         for path in (
             "apps", "services", "landing", "cloudflare", "firebase.json",

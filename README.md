@@ -9,9 +9,10 @@ camera, face enrollment, biometric payment, NFC payments or Rwanda default.
 
 The chooser covers the 54 African UN member countries. The owner worksheet
 contains 48 country rows; it is not part of the app. The separate carrier-sourced
-catalog provides 33 documented wallet or guided operation menu entries across
-32 countries. No worksheet recipient or merchant shortcut is shipped. Manual
-code entry works for every supported country. A carrier menu is not a handset
+catalog lists documented operator menus only where a source is recorded; see
+[BioPay catalog coverage](docs/biopay.md#catalog-gaps) for the current counts
+and fallback markets. No worksheet recipient or merchant shortcut ships.
+Manual code entry is available in all 54 markets. A carrier menu is not a handset
 or transaction test. WhatsApp uses an international phone number. No number
 verification or payment PIN is requested. Android opens the user’s dialer only;
 on iOS/web the user can copy the code.
