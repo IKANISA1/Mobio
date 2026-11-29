@@ -37,3 +37,48 @@ test('operator lookup is country-specific and only accepts literal catalog menus
     ...catalog.operators[0],iso:'KE',menu:'tel:untrusted'
   }]},'KE'),[]);
 });
+
+test('opening or updating a request fetches only the two public directories', async () => {
+  const original = new Map(['document','location','window','Option','fetch']
+    .map(key => [key, Object.getOwnPropertyDescriptor(globalThis,key)]));
+  const elements = new Map();
+  const requests = [];
+  let update;
+  const el = id => {
+    if (!elements.has(id)) elements.set(id, {
+      removeAttribute(name) { delete this[name]; },
+      replaceChildren(...children) { this.children = children; },
+      append(child) { this.children.push(child); },
+    });
+    return elements.get(id);
+  };
+  const put = (name,value) => Object.defineProperty(globalThis,name,{value,configurable:true,writable:true});
+  try {
+    put('document',{getElementById:el});
+    const location = {hash:'#v=2&cc=KE&cur=KES&to=%2B254700000001&amount=1500'};
+    put('location',location);
+    put('window',{addEventListener(name,handler) { assert.equal(name,'hashchange'); update=handler; }});
+    put('Option',class { constructor(text,value) { this.text=text;this.value=value; } });
+    put('fetch',async (url,options) => {
+      requests.push([url,options]);
+      return {ok:true,json:async()=>url.includes('payment_countries')?countries:catalog};
+    });
+    await import('../../web/momo-request/request.js?network-fixture=1');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(el('number').textContent,'+254700000001');
+    assert.equal(el('amount').textContent,'1500');
+    location.hash='#v=2&cc=RW&cur=RWF&to=0780000001&amount=3200';
+    await update();
+    assert.equal(el('number').textContent,'0780000001');
+    assert.equal(el('amount').textContent,'3200');
+    assert.deepEqual(requests, [
+      ['/assets/assets/utility/payment_countries.json',{credentials:'omit'}],
+      ['/assets/assets/utility/operator_menus.json',{credentials:'omit'}],
+    ]);
+  } finally {
+    for (const [key,descriptor] of original) {
+      if (descriptor) Object.defineProperty(globalThis,key,descriptor);
+      else delete globalThis[key];
+    }
+  }
+});
