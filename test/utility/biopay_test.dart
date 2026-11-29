@@ -202,6 +202,41 @@ void main() {
     },
     variant: const TargetPlatformVariant({TargetPlatform.android}),
   );
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    testWidgets(
+      'unavailable contact picker preserves a manually entered payer',
+      (tester) async {
+        final calls = <String>[];
+        await open(tester, origin: '');
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          bioPayChannel,
+          (call) async {
+            calls.add(call.method);
+            throw PlatformException(code: 'CONTACT_UNAVAILABLE');
+          },
+        );
+        await tap(tester, 'Request payment');
+        await tester.enterText(find.byType(TextFormField).first, payer);
+        await tap(tester, 'Choose from contacts');
+        expect(
+          find.text(
+            'Contacts could not open. You can type the number instead.',
+          ),
+          findsOneWidget,
+        );
+        final fields = tester.widgetList<EditableText>(
+          find.byType(EditableText),
+        );
+        expect(fields.first.controller.text, payer);
+        await tester.enterText(find.byType(TextFormField).last, '1500');
+        await tap(tester, 'Review request');
+        expect(find.text('Share instructions'), findsOneWidget);
+        expect(calls, ['pickPhone']);
+      },
+      variant: TargetPlatformVariant({platform}),
+    );
+  }
+
   const fallbackMarkets = {
     'CV': 'CVE',
     'DZ': 'DZD',
