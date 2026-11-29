@@ -103,7 +103,7 @@ def main(argv=None):
         artifacts={str(f.relative_to(web)):sha256_file(f) for f in sorted(web.rglob("*")) if f.is_file()}
         if "assets/assets/utility/momo_worksheet.json" in artifacts or "assets/assets/utility/operator_menus.json" not in artifacts:
             raise RuntimeError("Web output contains stale or incomplete operator assets; run a clean checkout build.")
-        if not {"momo-request/index.html","momo-request/request.js","momo-request/request.css","assets/assets/utility/payment_countries.json"} <= artifacts.keys():
+        if not {"_headers","momo-request/index.html","momo-request/request.js","momo-request/request.css","assets/assets/utility/payment_countries.json"} <= artifacts.keys():
             raise RuntimeError("Web output is missing the BioPay recipient page.")
     else:
         artifacts={APP_OUTPUTS[a.target]:sha256_file(output)}
