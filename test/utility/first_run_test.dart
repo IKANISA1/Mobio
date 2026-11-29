@@ -27,6 +27,8 @@ void main() {
       expect(find.text('Your mobility toolkit'), findsOneWidget);
       expect(find.textContaining('sign in', findRichText: true), findsNothing);
       expect(find.text('Rwanda'), findsNothing);
+      expect(find.text('Rides'), findsNothing);
+      expect(find.text('Pay a contact'), findsOneWidget);
       await tester.tap(find.text('Set up country and shortcuts'));
       await tester.pumpAndSettle();
       await tester.enterText(

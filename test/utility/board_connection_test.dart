@@ -56,6 +56,7 @@ void main() {
     final board = TestBoard()..publishRequest = () => first.future;
     await tester.pumpWidget(
       MobioUtility(
+        rideBoardEnabled: true,
         connectBoard: () async => board,
         loadLocal: () async => const UtilitySettings(
           country: 'KE',
@@ -119,6 +120,7 @@ void main() {
     int connects = 0;
     await tester.pumpWidget(
       MobioUtility(
+        rideBoardEnabled: true,
         loadLocal: () async => const UtilitySettings(country: 'KE').encode(),
         connectBoard: () {
           if (++connects == 1) {
@@ -162,6 +164,7 @@ void main() {
       int connects = 0;
       await tester.pumpWidget(
         MobioUtility(
+          rideBoardEnabled: true,
           loadLocal: () async => const UtilitySettings(country: 'ZA').encode(),
           connectBoard: () {
             if (++connects == 1) throw StateError('No connection');
@@ -188,6 +191,7 @@ void main() {
     int connects = 0;
     await tester.pumpWidget(
       MobioUtility(
+        rideBoardEnabled: true,
         loadLocal: () async => const UtilitySettings(country: 'NG').encode(),
         connectBoard: () async {
           connects++;
@@ -227,6 +231,7 @@ void main() {
         ..withdrawRequest = (_) => pending.future;
       await tester.pumpWidget(
         MobioUtility(
+          rideBoardEnabled: true,
           loadLocal: () async => const UtilitySettings(country: 'RW').encode(),
           connectBoard: () async => board,
         ),

@@ -18,7 +18,7 @@ class MobioUtility extends StatelessWidget {
   const MobioUtility({
     super.key,
     required this.connectBoard,
-    this.rideBoardEnabled = true,
+    this.rideBoardEnabled = false,
     this.bioPayRequestOrigin = const String.fromEnvironment(
       'MOBIO_PAYMENT_REQUEST_ORIGIN',
     ),
