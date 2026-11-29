@@ -202,22 +202,51 @@ void main() {
     },
     variant: const TargetPlatformVariant({TargetPlatform.android}),
   );
-  testWidgets(
-    'an unverified country prepares details without guessing a dial code',
-    (tester) async {
-      await open(tester, initialCountry: 'ER');
-      await tap(tester, 'Pay a contact');
-      expect(
-        find.textContaining('No operator menu is verified'),
-        findsOneWidget,
-      );
-      await tester.enterText(find.byType(TextFormField).first, '071234567');
-      await tester.enterText(find.byType(TextFormField).last, '100');
-      await tap(tester, 'Review payment');
-      expect(find.text('100 ERN'), findsOneWidget);
-      expect(find.text('Pay · open wallet dialer'), findsNothing);
-      expect(find.text('Copy number'), findsOneWidget);
-    },
-    variant: const TargetPlatformVariant({TargetPlatform.android}),
-  );
+  const fallbackMarkets = {
+    'CV': 'CVE',
+    'DZ': 'DZD',
+    'ER': 'ERN',
+    'GN': 'GNF',
+    'MU': 'MUR',
+    'SC': 'SCR',
+    'ST': 'STN',
+  };
+  test('release fixture covers every market without a documented menu', () {
+    final catalog = OperatorCatalog.parse(
+      File('assets/utility/operator_menus.json').readAsStringSync(),
+    );
+    expect(
+      africa.keys.where((code) => catalog.forCountry(code).isEmpty).toSet(),
+      fallbackMarkets.keys.toSet(),
+    );
+  });
+
+  for (final market in fallbackMarkets.entries) {
+    testWidgets(
+      '${market.key} prepares payment details without guessing a dial code',
+      (tester) async {
+        final dialerCalls = <MethodCall>[];
+        await open(tester, initialCountry: market.key);
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(dialer, (
+          call,
+        ) async {
+          dialerCalls.add(call);
+          return true;
+        });
+        await tap(tester, 'Pay a contact');
+        expect(
+          find.textContaining('No operator menu is verified'),
+          findsOneWidget,
+        );
+        await tester.enterText(find.byType(TextFormField).first, '071234567');
+        await tester.enterText(find.byType(TextFormField).last, '100');
+        await tap(tester, 'Review payment');
+        expect(find.text('100 ${market.value}'), findsOneWidget);
+        expect(find.text('Pay · open wallet dialer'), findsNothing);
+        expect(find.text('Copy number'), findsOneWidget);
+        expect(dialerCalls, isEmpty);
+      },
+      variant: const TargetPlatformVariant({TargetPlatform.android}),
+    );
+  }
 }
