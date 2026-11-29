@@ -19,7 +19,9 @@ on iOS/web the user can copy the code.
 
 ## Run locally
 
-Use the compatible Flutter SDK and the updated lockfile:
+Use Flutter 3.44.3 and the committed package lock. Android builds use JDK 17,
+Gradle 8.14.8, Android Gradle plugin 8.13.2 and Kotlin 2.3.20. These versions
+are within the [Kotlin Gradle plugin compatibility table](https://kotlinlang.org/docs/gradle-configure-project.html#apply-the-plugin).
 
     flutter pub get --enforce-lockfile
     dart analyze lib

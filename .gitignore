@@ -66,7 +66,8 @@ test/**/failures/
 .codex-ui-*.png
 **/__pycache__/
 
-# Local recovery copies, generated artifacts, and validation logs.
+# Local QA, verification evidence and generated output.
+/local/
 /output/
 *.mobileprovision
 *.p12
